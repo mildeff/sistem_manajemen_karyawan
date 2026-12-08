@@ -28,7 +28,9 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'status' => fake()->numberBetween(1, 2), // Random antara 1 dan 2
+            'status' => '1',
+            'status_blokir' => true,
+            'nip' => fake()->numerify('NIP-######'),
             'remember_token' => Str::random(10),
         ];
     }
